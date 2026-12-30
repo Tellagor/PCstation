@@ -1,0 +1,120 @@
+.panelTab {
+  position: fixed;
+  left: 1.55vw;
+  top: 44%;
+  font: 300 3vw/1 "Segoe UI";
+  color: #ffffff9c;
+  z-index: 1;
+}
+:global(#launcher[data-intro]) ~ .panelTab,
+:global(body[data-menu]) .panelTab {
+  visibility: hidden;
+}
+.panelShade {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(90deg, #010510aa, transparent 95%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s;
+  z-index: 4;
+}
+:global(body[data-menu]) .panelShade {
+  opacity: 1;
+  pointer-events: auto;
+}
+.panel {
+  --nav: 23vw;
+  --content: 34vw;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  display: flex;
+  width: var(--nav);
+  overflow: hidden;
+  border-radius: 0;
+  background: rgb(4 7 13 / 60%);
+  backdrop-filter: blur(32px) saturate(155%);
+  box-shadow:
+    inset 0 1px 1px #ffffff94,
+    inset 0 -1px 2px #c4deff5c,
+    0 1vw 5vw #0007;
+  transform: translateX(-115%);
+  opacity: 0;
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.24s;
+}
+:global(body[data-menu]) .panel {
+  transform: none;
+  opacity: 1;
+}
+.panel.expanded {
+  width: calc(var(--nav) + var(--content));
+}
+.panel button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-tv-inline);
+  width: 100%;
+  text-align: left;
+  padding: 1.5vh var(--space-tv-inline);
+  flex: none;
+  min-height: 6.7vh;
+  border-radius: 0.9vw;
+  font-size: 1rem;
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+.panel button:hover {
+  background: #ffffff19;
+}
+.panel button[data-current] {
+  background: var(--color-overlay-light);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+.panel:not(.expanded) :global(#sections) [data-current],
+.panel :global(#options) button[data-current] {
+  background: #f3f8ff;
+  color: #0b1528;
+  box-shadow: 0 0.2vw 1vw #060c1926;
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  padding: var(--space-sidebar-panel);
+  width: var(--content);
+  border-left: var(--border-thin) solid var(--color-divider-light);
+  opacity: 0;
+  transform: translateX(-1vw);
+  transition:
+    opacity 0.23s,
+    transform 0.28s;
+}
+.panel.expanded .detail {
+  opacity: 1;
+  transform: none;
+}
+.panelTitle {
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+  margin: 0.4vh var(--space-tv-inline) 3.2vh;
+  line-height: 1.25;
+}
+.panelHint {
+  margin-top: auto;
+  padding: 2vh var(--space-tv-inline) 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #d2e0f7;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .detail,
+  .panelShade {
+    transition: none;
+  }
+}

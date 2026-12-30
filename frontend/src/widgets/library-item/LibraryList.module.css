@@ -1,0 +1,69 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md-plus);
+  padding: var(--space-sm-plus) 0;
+  border-top: var(--border-thin) solid var(--line);
+}
+.gameInfo {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.compatibility {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-small);
+}
+.compatibility summary {
+  cursor: pointer;
+}
+.choice {
+  display: grid;
+  margin-top: var(--space-md);
+}
+.choice select {
+  max-width: 100%;
+}
+.compatibility button {
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-small);
+  white-space: normal;
+}
+.compatibility p {
+  line-height: 1.45;
+  margin-bottom: 0;
+  white-space: normal;
+}
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.gameInfo select {
+  justify-self: start;
+  min-height: 28px;
+  padding: var(--space-2xs) var(--space-md);
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-small);
+}
+.list button {
+  min-height: 34px;
+}
+
+.preview {
+  width: var(--artwork-preview-width);
+  height: var(--artwork-preview-height);
+  object-fit: contain;
+  border-radius: var(--radius-artwork);
+}
+.cover {
+  object-fit: cover;
+}

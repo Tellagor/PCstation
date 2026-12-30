@@ -1,0 +1,32 @@
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tv-row-gap);
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.options button span {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.options button small {
+  font-size: 0.87rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+.options img {
+  width: 2.8vw;
+  aspect-ratio: var(--artwork-aspect);
+  border-radius: var(--radius-artwork);
+  object-fit: cover;
+}
+.options .caption {
+  padding: 1.8vh var(--space-tv-inline) 0.6vh;
+  font-size: 0.81rem;
+  color: #bacce5;
+  letter-spacing: 0.04em;
+}

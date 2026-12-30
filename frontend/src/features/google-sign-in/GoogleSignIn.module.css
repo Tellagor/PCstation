@@ -1,0 +1,50 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  background: #02050e99;
+}
+
+.overlay .dialog {
+  width: min(45rem, 84vw);
+  display: grid;
+  gap: var(--space-xl);
+  border-radius: 1.4rem;
+  padding: clamp(20px, 3.2vw, 56px);
+  background-color: #111a2bbd;
+}
+
+.dialog h2,
+.dialog p {
+  margin: 0;
+}
+
+.dialog p {
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.actions button {
+  min-height: var(--control-height);
+  text-align: left;
+  border-radius: var(--radius-control);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-overlay-light);
+}
+
+.actions button:hover,
+.actions .selected {
+  color: var(--color-tv-background);
+  background: var(--color-white);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}

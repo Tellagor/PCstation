@@ -1,0 +1,29 @@
+.form {
+  display: grid;
+  gap: var(--space-md-plus);
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-md-plus);
+}
+.form textarea {
+  width: 100%;
+  resize: vertical;
+}
+.form details summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+.form details label {
+  margin-top: var(--space-md);
+}
+.form button {
+  justify-self: start;
+}
+@media (max-width: 530px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}

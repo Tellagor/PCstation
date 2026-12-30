@@ -1,0 +1,32 @@
+:root {
+  --accent: var(--color-white);
+  --surface: var(--color-center-surface);
+  --line: var(--color-divider-light);
+  background: var(--color-center-background);
+}
+.primary {
+  color: var(--color-center-primary-text);
+}
+body {
+  padding: clamp(22px, 5vw, var(--space-3xl));
+}
+section {
+  background: var(--surface);
+  border: var(--border-thin) solid var(--line);
+  border-radius: 15px;
+  padding: var(--space-xl-plus);
+  margin-bottom: var(--space-xl);
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 var(--space-lg-plus);
+}
+label {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+label span {
+  color: var(--muted);
+  font-size: var(--font-size-small);
+}

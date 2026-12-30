@@ -1,0 +1,40 @@
+.launcher,
+.sky,
+.art,
+.veil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.launcher {
+  isolation: isolate;
+  padding: 5.7vh var(--space-tv-screen-inset);
+}
+.sky,
+.art,
+.veil {
+  z-index: -1;
+}
+.veil {
+  background:
+    linear-gradient(90deg, #02050ebe, transparent 71%),
+    linear-gradient(#03071570, transparent 36%, #03061222 55%, #01040bc9);
+}
+.launcher {
+  transition: filter 0.25s;
+}
+.sky,
+.art {
+  transition:
+    filter 0.25s,
+    opacity 0.25s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .sky,
+  .art {
+    transition: none;
+  }
+}

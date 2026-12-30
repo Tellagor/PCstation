@@ -1,0 +1,37 @@
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: #02050e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.intro canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.intro .signature {
+  position: relative;
+  text-align: center;
+  perspective: 90vh;
+}
+.intro .emblem {
+  display: block;
+  width: 25vh;
+  height: 25vh;
+  margin: auto;
+  stroke: none;
+  filter: drop-shadow(0 1vh 2.4vh #529bff55);
+}
+.intro .wordmark {
+  font-size: 5.7vh;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  color: #f1f8ff;
+  text-shadow: 0 0 2.4vh #749aff77;
+}

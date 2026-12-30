@@ -1,0 +1,71 @@
+.overlay {
+  width: min(32rem, 88vw);
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--color-white);
+  overflow: visible;
+}
+.overlay::backdrop {
+  background: #02061194;
+  backdrop-filter: blur(6px);
+}
+.overlay .panel {
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 1.5rem;
+  background-color: #101927ad;
+  text-align: center;
+}
+.panel h2,
+.panel p {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.panel h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  max-height: 4.8em;
+  overflow: hidden;
+}
+.panel p {
+  line-height: 1.45;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  width: 100%;
+  margin: 1rem 0 0.4rem;
+}
+.actions button {
+  background: var(--color-overlay-light);
+  border: 1px solid #ffffff38;
+  border-radius: 3rem;
+  padding: 0.72rem;
+  font-weight: 600;
+}
+.actions button:focus {
+  background: var(--color-white);
+  color: var(--color-tv-background);
+  outline: none;
+}
+.actions button:last-child:focus {
+  background: #ffb9b5;
+}
+.panel small {
+  color: #ffffffc9;
+  font-size: 0.8rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .overlay[open] {
+    animation: appear 180ms ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.97);
+    }
+  }
+}

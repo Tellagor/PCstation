@@ -1,0 +1,75 @@
+.mini.mini {
+  flex: 0 1 32vw;
+  min-width: 0;
+  gap: 0.42vw;
+  height: 3.65vw;
+  padding: 0.36vw 0.9vw 0.36vw 0.42vw;
+  border-radius: 1.15vw;
+  background-color: #060c1a70;
+  margin-inline: 1vw;
+}
+.art {
+  position: relative;
+  background: linear-gradient(140deg, #fc3054, #751644);
+  border-radius: 0.8vw;
+  height: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.art img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mini svg {
+  width: 1.24vw;
+  height: 1.24vw;
+}
+.meta {
+  flex: 1;
+  min-width: 0;
+  margin-left: 0.25vw;
+}
+.meta strong,
+.meta small {
+  display: block;
+  font-size: 0.97vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.meta small {
+  opacity: 0.78;
+  font-size: 0.8vw;
+}
+.mini > button,
+.volume {
+  display: grid;
+  justify-items: center;
+  gap: 0.1vw;
+  min-width: 1.65vw;
+  font-size: 0.91vw;
+  font-variant-numeric: tabular-nums;
+}
+.volume {
+  width: 3.7vw;
+  white-space: nowrap;
+}
+.mini button:hover {
+  color: #ffbccc;
+}
+.mini > button:first-of-type svg {
+  transform: rotate(180deg);
+}
+.mini button[aria-pressed="true"] svg {
+  color: #ff6288;
+  fill: currentColor;
+}
+.mini > button small,
+.volume small {
+  opacity: 0.8;
+  font-size: 0.68vw;
+}

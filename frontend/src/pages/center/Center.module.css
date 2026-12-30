@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  margin-bottom: 26px;
+}
+.title {
+  margin: 0 0 var(--space-xs);
+  font-size: 34px;
+  letter-spacing: -0.05em;
+}
+.header p {
+  margin: 0;
+}
+.indicator {
+  border: var(--border-thin) solid var(--line);
+  border-radius: 20px;
+  padding: var(--space-sm-plus) var(--space-lg);
+  font-size: var(--font-size-small);
+  white-space: nowrap;
+}
+.empty {
+  margin: 0 0 13px;
+}
+.status {
+  min-height: 24px;
+  padding: 0 var(--space-2xs);
+}

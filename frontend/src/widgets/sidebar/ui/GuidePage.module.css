@@ -1,0 +1,30 @@
+.guide {
+  margin: 0 var(--space-tv-inline);
+  font-size: min(0.94rem, 2.3vh);
+  line-height: 1.35;
+}
+.guide > div {
+  padding: 1.55vh 0;
+}
+.guide > div + div {
+  border-top: var(--border-thin) solid var(--color-divider-light);
+}
+.guide dt {
+  font-weight: 600;
+}
+.guide dd {
+  margin: 0.55vh 0 0;
+  color: #d2e0f7;
+  font-size: 0.94em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide {
+    animation: reveal 180ms ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateX(0.5rem);
+    }
+  }
+}

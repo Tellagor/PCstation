@@ -1,0 +1,44 @@
+.tiles {
+  --tile-height: min(46vh, 28vw);
+  --row-padding: 2.4vh;
+  --row-height: calc(var(--tile-height) + 2 * var(--row-padding));
+  --peek: 7vh;
+  margin: 1vh -1.2vw 0;
+  height: calc(var(--row-height) + 2 * var(--peek));
+  overflow: clip;
+}
+.tileTrack {
+  transform: translateY(var(--peek));
+  transition: transform 0.32s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+.tiles.appsActive .tileTrack {
+  transform: translateY(calc(var(--peek) - var(--row-height)));
+}
+.tileRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.28vw;
+  height: var(--row-height);
+  padding: var(--row-padding) 1.2vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  touch-action: pan-x;
+  scroll-behavior: smooth;
+}
+.tileRow::-webkit-scrollbar {
+  display: none;
+}
+:global(#launcher[data-intro="waiting"]) .tiles {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tileRow {
+    scroll-behavior: auto;
+  }
+  .tileTrack {
+    transition: none;
+  }
+}

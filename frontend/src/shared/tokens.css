@@ -1,0 +1,56 @@
+:root {
+  /* Palette */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-divider-light: #ffffff24;
+  --color-glass-tint: #ffffff18;
+  --color-overlay-light: #ffffff20;
+  --color-shadow-medium: #0006;
+
+  /* Screen and control colors */
+  --color-base-background: #10151c;
+  --color-base-text: #f0f3f5;
+  --color-muted-text: #a4afbd;
+  --color-base-surface: #1a222d;
+  --color-base-border: #33404f;
+  --color-base-accent: #c9ee85;
+  --color-control-background: #141b24;
+  --color-primary-text: #1b2911;
+  --color-center-background: #0b0e14;
+  --color-center-surface: #191d25;
+  --color-center-primary-text: #121621;
+  --color-tv-background: #060911;
+
+  /* Spacing */
+  --space-2xs: 3px;
+  --space-xs: 4px;
+  --space-sm: 6px;
+  --space-sm-plus: 7px;
+  --space-md: 8px;
+  --space-md-plus: 10px;
+  --space-lg: 12px;
+  --space-lg-plus: 14px;
+  --space-xl: 16px;
+  --space-xl-plus: 18px;
+  --space-3xl: 40px;
+  --space-tv-inline: 1vw;
+  --space-tv-gutter: 1.4vw;
+  --space-tv-row-gap: 0.65vh;
+  --space-tv-screen-inset: 6vw;
+  --space-sidebar-panel: 4vh var(--space-tv-gutter) 3vh;
+
+  /* Shape, sizing and typography */
+  --radius-artwork: 3px;
+  --radius-control: 9px;
+  --artwork-aspect: 2 / 3;
+  --artwork-preview-width: 48px;
+  --artwork-preview-height: 72px;
+  --control-height: 42px;
+  --checkbox-size: 16px;
+  --icon-size: 1.35em;
+  --icon-size-sidebar: 1.35rem;
+  --hint-icon-size: 1.45em;
+  --border-thin: 1px;
+  --focus-ring: 2px;
+  --font-size-small: 13px;
+}

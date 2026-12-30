@@ -1,0 +1,51 @@
+<svg fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" aria-hidden="true">
+  <defs>
+    <linearGradient id="crystal" x1="0" y1="0" x2=".37" y2="1">
+      <stop stop-color="#fcffff" />
+      <stop offset=".23" stop-color="#a8d1ff" />
+      <stop offset=".42" stop-color="#48659c" />
+      <stop offset=".49" stop-color="#b5ecff" />
+      <stop offset=".53" stop-color="#fbffff" />
+      <stop offset=".7" stop-color="#849ddf" />
+      <stop offset=".9" stop-color="#d5faff" />
+      <stop offset="1" stop-color="#fff" />
+    </linearGradient>
+    <linearGradient id="edge" x2="1" y2=".3">
+      <stop stop-color="#8ebdff" />
+      <stop offset=".24" stop-color="#20305b" />
+      <stop offset=".5" stop-color="#c5eaff" />
+      <stop offset=".69" stop-color="#665ea7" />
+      <stop offset="1" stop-color="#1b3867" />
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="white" stop-opacity="0" />
+      <stop offset=".5" stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <path
+      id="monogram"
+      d="M22 131 63 32H110C162 32 138 102 95 102H66 M54 131 82 63H110"
+    />
+    <mask id="cut">
+      <use href="#monogram" stroke="white" stroke-width="16" />
+    </mask>
+  </defs>
+  <g stroke-width="17">
+    <use
+      href="#monogram"
+      transform="translate(2 5)"
+      stroke="url(#edge)"
+    />
+    <use href="#monogram" stroke="#dcfaff" />
+    <use href="#monogram" stroke="url(#crystal)" stroke-width="15" />
+  </g>
+  <g mask="url(#cut)">
+    <rect
+      id="sweep"
+      x="-60"
+      width="60"
+      height="160"
+      fill="url(#shine)"
+    />
+  </g>
+</svg>
