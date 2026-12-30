@@ -1,7 +1,17 @@
 export type Category = "game" | "application";
 export type Target = { index: number } | { app: string };
 export type Artwork = (string | null)[];
+export interface UpdateState {
+  current: string;
+  tag: string | null;
+  busy: boolean;
+  message: string;
+  blocked: boolean;
+  prompt: boolean;
+  notice: boolean;
+}
 export interface TvState {
+  update?: UpdateState;
   games: string[];
   programs: string[];
   shortcuts: string[];
@@ -38,6 +48,7 @@ export interface Item {
   executable?: string;
 }
 export interface CenterState {
+  update?: UpdateState;
   driver_ready: boolean;
   testing_rumble: boolean;
   games: Item[];

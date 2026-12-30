@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { ConfirmClose, type CloseControls } from "@/features/confirm-close";
+import { ConfirmDialog, type CloseControls } from "@/features/confirm-close";
 import styles from "./Tv.module.css";
 import { useLauncherKeys } from "./model/useLauncherKeys";
 import { adjacentCard, scrollToCard } from "./model/navigation";
@@ -135,13 +135,29 @@ export function createTV(redraw: () => void) {
           <LauncherFooter state={state} now={now} />
         </main>
         <Sidebar model={sidebar} />
-        {pendingClose && (
-          <ConfirmClose
+        {pendingClose ? (
+          <ConfirmDialog
             ref={closeControls}
-            name={pendingClose.name}
+            key="close"
+            title={`Закрыть «${pendingClose.name}»?`}
+            description="Несохранённый прогресс может быть потерян."
+            cancelLabel="Отмена"
+            confirmLabel="Закрыть"
             onChoose={finishClose}
           />
-        )}
+        ) : state.home && state.update?.prompt && !sidebar.active() ? (
+          <ConfirmDialog
+            key="update"
+            ref={closeControls}
+            title={`Обновить PCstation до ${state.update.tag}?`}
+            description="После загрузки PCstation перезапустится. Все настройки сохранятся."
+            cancelLabel="Позже"
+            confirmLabel="Обновить"
+            onChoose={(confirmed) =>
+              send("update", { request: confirmed ? "install" : "later" })
+            }
+          />
+        ) : null}
         <keyboard.View state={state} wallpaper={image} />
         {state.google_prompt && (
           <GoogleSignIn selected={googleSelection} onChoose={chooseGoogle} />
@@ -220,8 +236,8 @@ export function createTV(redraw: () => void) {
     };
     window.gamepad = (key) => {
       if (intro.skip()) return;
-      if (pendingClose) {
-        closeControls.current?.key(key);
+      if (closeControls.current) {
+        closeControls.current.key(key);
         return;
       }
       if (key.startsWith("Music:")) {

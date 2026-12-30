@@ -109,7 +109,7 @@ export function LaunchDetails({
         </span>
       </Button>
       <p id="status" className={styles.status} role="status">
-        {state.status}
+        {state.update?.notice ? state.update.message : state.status}
       </p>
     </div>
   );

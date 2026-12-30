@@ -1,11 +1,47 @@
 import styles from "./Center.module.css";
-import type { CenterState, Artwork } from "@/shared/bridge";
+import {
+  send,
+  type CenterState,
+  type Artwork,
+  type UpdateState,
+} from "@/shared/bridge";
 import { Button, ImagePicker } from "@/shared/ui";
 import { useArtworkPicker } from "@/features/artwork";
 import { AddShortcut } from "@/features/add-shortcut";
 import { LibraryList } from "@/widgets/library-item";
 import { DisplaySettings } from "@/widgets/display-settings";
 
+function Updates({ update }: { update: UpdateState }) {
+  return (
+    <section>
+      <h2>PCstation {update.current}</h2>
+      <p className="muted" role="status">
+        {update.message}
+      </p>
+      {update.tag && (
+        <>
+          <p>
+            {update.blocked
+              ? "Для установки заверши игру и вернись в главное меню."
+              : "PCstation перезапустится. Все настройки сохранятся."}
+          </p>
+          <Button
+            disabled={update.busy || update.blocked}
+            onClick={() => send("update", { request: "install" })}
+          >
+            Обновить до {update.tag}
+          </Button>{" "}
+        </>
+      )}
+      <Button
+        disabled={update.busy}
+        onClick={() => send("update", { request: "check" })}
+      >
+        Проверить обновления
+      </Button>
+    </section>
+  );
+}
 export function Center({
   state,
   artwork,
@@ -28,6 +64,7 @@ export function Center({
       </header>
       <main>
         <DisplaySettings state={state} />
+        {state.update && <Updates update={state.update} />}
         <section>
           <h2>Обои лаунчера</h2>
           <ImagePicker id="picture" ref={input} onChange={onPicture} />

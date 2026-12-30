@@ -1502,13 +1502,15 @@ dependencies = [
 
 [[package]]
 name = "pcstation"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64",
  "crc32fast",
  "memchr",
+ "semver",
  "serde",
  "serde_json",
+ "sha2",
  "tao",
  "tray-icon",
  "url",

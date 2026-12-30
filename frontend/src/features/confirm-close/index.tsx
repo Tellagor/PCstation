@@ -6,13 +6,19 @@ import styles from "./ConfirmClose.module.css";
 
 export type CloseControls = { key: (key: string) => void };
 
-export function ConfirmClose({
+export function ConfirmDialog({
   ref,
-  name,
+  title,
+  description,
+  cancelLabel,
+  confirmLabel,
   onChoose,
 }: {
   ref: Ref<CloseControls>;
-  name: string;
+  title: string;
+  description: string;
+  cancelLabel: string;
+  confirmLabel: string;
   onChoose: (confirmed: boolean) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -56,14 +62,14 @@ export function ConfirmClose({
       }}
     >
       <section className={`${glass.glass} ${styles.panel}`}>
-        <h2 id="close-title">Закрыть «{name}»?</h2>
-        <p id="close-warning">Несохранённый прогресс может быть потерян.</p>
+        <h2 id="close-title">{title}</h2>
+        <p id="close-warning">{description}</p>
         <div className={styles.actions}>
           <Button ref={cancel} onClick={() => onChoose(false)}>
-            Отмена
+            {cancelLabel}
           </Button>
           <Button ref={close} onClick={() => onChoose(true)}>
-            Закрыть
+            {confirmLabel}
           </Button>
         </div>
         <small>← → Выбор　× Подтвердить　○ Отмена</small>

@@ -13,8 +13,10 @@ function render() {
     flushSync(() => root.render(<Center state={state!} artwork={artwork} />));
 }
 window.setState = (next: CenterState) => {
+  const firstRender = !state;
   state = next;
   render();
+  if (firstRender) send("mounted");
 };
 window.setArtwork = (items) => {
   artwork = items;

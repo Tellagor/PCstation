@@ -19,6 +19,7 @@ mod topology;
 mod tray;
 mod tv_window;
 mod ui_sound;
+mod update;
 mod voice;
 mod wifi;
 mod xbox;
@@ -72,6 +73,10 @@ const TV_URL: &str = "https://pcstation.local/tv";
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case")]
 enum CenterCommand {
+    Mounted,
+    Update {
+        request: update::Request,
+    },
     TestRumble,
     Ready,
     Refresh,
@@ -122,6 +127,9 @@ enum CenterCommand {
 #[derive(Deserialize)]
 #[serde(tag = "action", rename_all = "snake_case")]
 enum TvCommand {
+    Update {
+        request: update::Request,
+    },
     CloseTile {
         index: usize,
         name: String,
@@ -200,6 +208,7 @@ enum BrowserTab {
 }
 
 enum Action {
+    Update(update::Message),
     MusicState(WindowId, serde_json::Value),
     RumbleTestDone(bool),
     Voice(u64, serde_json::Value),
@@ -375,6 +384,7 @@ impl Tv {
 }
 
 struct App {
+    updater: update::Updater,
     testing_rumble: bool,
     output_device: Option<(usize, bool)>,
     xbox: Option<xbox::Pad>,
@@ -470,6 +480,7 @@ impl App {
             }
         });
         Ok(Self {
+            updater: update::Updater::new(),
             testing_rumble: false,
             output_device: None,
             xbox: None,
@@ -704,6 +715,14 @@ impl App {
         flags
     }
 
+    fn update_blocked(&self) -> bool {
+        self.running_game.is_some()
+            || self.steam.is_some()
+            || self.desktop.is_some()
+            || !self.parked.is_empty()
+            || self.testing_rumble
+            || self.mode == Mode::Browser
+    }
     fn update_ui(&self) {
         let active = display::connected(&self.center);
         let selected = display::selected(&active, self.settings.display.as_deref())
@@ -733,7 +752,7 @@ impl App {
                     "steam":steam::is_client(&g.executable)})).collect::<Vec<_>>(),
                 "apps": self.app_names().map(|name| json!({"name":name,"custom":self.settings.app_covers.contains_key(name),"category":self.app_category(name)})).collect::<Vec<_>>(),
                 "mode": self.mode.label(),
-                "status": self.status,
+                "status": self.status, "update":self.updater.state(self.update_blocked()),
                 "playing": self.running_game.is_some() || self.steam.is_some(),
                 "visible": self.mode != Mode::Hidden,
                 "controller_enabled": self.settings.controller_enabled,
@@ -768,7 +787,7 @@ impl App {
                     "shortcuts": WEB_SHORTCUTS.iter().map(|p|p.0).collect::<Vec<_>>(),
                     "desktop":self.desktop.as_ref().filter(|s|s.ready()).map(|s|s.name),
                     "opening":self.desktop.as_ref().is_some_and(|s|!s.ready()),
-                    "status": self.status,
+                    "status": self.status, "update":self.updater.state(self.update_blocked()),
                     "playing": self.running_game.is_some() || self.steam.is_some(),
                     "gamepad": self.controller_connected && self.settings.controller_enabled,
                 })
@@ -892,6 +911,15 @@ impl App {
                     "Автозапуск выключен."
                 }
                 .into();
+                Ok(())
+            }
+            CenterCommand::Update { request } => {
+                self.updater
+                    .request(request, self.update_blocked(), &self.proxy);
+                Ok(())
+            }
+            CenterCommand::Mounted => {
+                update::signal_ready();
                 Ok(())
             }
             CenterCommand::Ready | CenterCommand::Refresh => {
@@ -1806,6 +1834,9 @@ impl App {
     fn handle_tv(&mut self, command: TvCommand, target: &EventLoopWindowTarget<Action>) -> Result {
         let home = self.at_home();
         match command {
+            TvCommand::Update { request } if home => {
+                self.handle_center(CenterCommand::Update { request }, target)
+            }
             TvCommand::CloseTile { index, name } if home => self.close_tile(index, &name),
             TvCommand::Cover { index, app, image } if home => {
                 self.handle_center(CenterCommand::Cover { index, app, image }, target)
@@ -2866,6 +2897,18 @@ fn run() -> Result {
             }
             Event::UserEvent(action) => {
                 let result = match action {
+                    Action::Update(message) => {
+                        if app.updater.receive(
+                            message,
+                            app.update_blocked(),
+                            !app.center.is_visible(),
+                        ) {
+                            drop(tray.take());
+                            *control_flow = ControlFlow::Exit;
+                            return;
+                        }
+                        Ok(())
+                    }
                     Action::Center(command) => app.handle_center(command, target),
                     Action::RumbleTestDone(ok) => {
                         app.testing_rumble = false;
@@ -2933,6 +2976,7 @@ fn run() -> Result {
                 Ok(())
             }
             Event::MainEventsCleared => {
+                app.updater.tick(&app.proxy);
                 let now = Instant::now();
                 if let Some(menu) = app.running_game.as_mut().and_then(|g| g.menu.as_mut())
                     && menu.deadline().is_some_and(|time| time <= now)
@@ -2991,6 +3035,7 @@ fn run() -> Result {
             .disconnect_at
             .into_iter()
             .chain((app.steam.is_some() || app.running_game.is_some()).then_some(app.next_poll))
+            .chain(app.updater.deadline())
             .chain(app.wake_retry.map(|(deadline, _)| deadline))
             .chain(
                 app.running_game
@@ -3069,6 +3114,12 @@ mod browser_tests {
           window.ipc.postMessage('safe');
           window.setState(home);
           keys('CloseTile', 'ArrowRight', 'Enter');
+          window.setState({...home,update:{tag:'v2.0.0',prompt:true}});
+          if(document.activeElement.textContent!=='Позже') throw Error('update default');
+          keys('GamepadBack');
+          window.setState(home);
+          window.setState({...home,update:{tag:'v2.0.0',prompt:true}});
+          keys('ArrowRight','Enter');
           window.ipc.postMessage('done');
         </script></body>"#,
         );
@@ -3086,12 +3137,18 @@ mod browser_tests {
                 if message == "done" {
                     assert_eq!(
                         messages,
-                        ["safe", r#"{"action":"close_tile","index":0,"name":"Demo"}"#]
+                        [
+                            "safe",
+                            r#"{"action":"close_tile","index":0,"name":"Demo"}"#,
+                            r#"{"action":"update","request":"later"}"#,
+                            r#"{"action":"update","request":"install"}"#
+                        ]
                     );
                     return;
                 }
                 if message == "safe"
                     || message.contains("close_tile")
+                    || message.contains("\"update\"")
                     || message.contains("\"play\"")
                 {
                     messages.push(message);
